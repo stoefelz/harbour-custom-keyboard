@@ -48,60 +48,8 @@
         <translation>Inaktive Tasten werden aus der Tastatur ausgeblendet</translation>
     </message>
     <message>
-        <source>A</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>a</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>AÄÀÂÁÃÅ</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>aäàâáãå</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>1, @, *, +</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>€, £, «, »</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>German</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Keyboard height</source>
         <translation>Tastaturhöhe</translation>
-    </message>
-    <message>
-        <source>Shift / Uppercase</source>
-        <translation>Großschreibung</translation>
-    </message>
-    <message>
-        <source>Normal</source>
-        <translation>Kleinschreibung</translation>
-    </message>
-    <message>
-        <source>Accents – Uppercase</source>
-        <translation>Akzente Großschreibung</translation>
-    </message>
-    <message>
-        <source>Accents – Lowercase</source>
-        <translation>Akzente Kleinschreibung</translation>
-    </message>
-    <message>
-        <source>Numbers &amp; Symbols</source>
-        <translation>Nummern &amp; Symbole</translation>
-    </message>
-    <message>
-        <source>More Symbols</source>
-        <translation>Mehr Symbole</translation>
     </message>
     <message>
         <source>Language</source>
@@ -118,6 +66,26 @@
     <message>
         <source>Bottom offset</source>
         <translation>Unterer Versatz</translation>
+    </message>
+    <message>
+        <source>Normal Press</source>
+        <translation>Normales Drücken<translation>
+    </message>
+    <message>
+        <source>Uppercase</source>
+        <translation>Groß</translation>
+    </message>
+    <message>
+        <source>Lowercase</source>
+        <translation>Klein</translation>
+    </message>
+    <message>
+        <source>Symbols</source>
+        <translation>Symbole</translation>
+    </message>
+    <message>
+        <source>Long Press</source>
+        <translation>Langes Drücken</translation>
     </message>
 </context>
 </TS>

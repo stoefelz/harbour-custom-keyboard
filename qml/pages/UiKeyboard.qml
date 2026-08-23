@@ -7,7 +7,7 @@ import Sailfish.Silica 1.0
  */
 BackgroundItem {
     width: parent.width
-    height: keyboardColumn.height
+    height: keyboardColumn.height + Theme.paddingLarge
 
     Column {
         id: keyboardColumn

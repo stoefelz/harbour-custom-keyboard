@@ -307,11 +307,11 @@ Page {
             }
 
 
-            /*
-             * Layout settings
-             */
+
+
             SectionHeader {
-                text: qsTr("Layout")
+                id: keyboardHeader
+                text: qsTr("Keyboard")
             }
 
             TextSwitch {
@@ -328,6 +328,99 @@ Page {
                         keyboardChanged = true
                     }
                 }
+            }
+
+
+            UiKeyboard {}
+
+            TextSwitch {
+                id: activeSwitch
+                width: parent.width
+                text: qsTr("Enable key")
+                description: qsTr("Disabled keys are removed from the keyboard.")
+                onCheckedChanged: {
+                    if (!page.editorUpdating) {
+                        setValue(selectedKey, "active", checked)
+                    }
+                }
+            }
+
+            SectionHeader {
+                text: qsTr("Normal Press")
+
+            }
+
+            Row {
+                width: parent.width
+                spacing: Theme.paddingMedium
+
+                TextField {
+                    id: shiftedField
+                    width: parent.width/3
+                    label: qsTr("Uppercase")
+                    onTextChanged: page.setValue(page.selectedKey,
+                                                 "captionShifted", text)
+                    EnterKey.onClicked: captionField.forceActiveFocus()
+                }
+
+                TextField {
+                    id: captionField
+                    width: parent.width/3
+                    label: qsTr("Lowercase")
+                    onTextChanged: page.setValue(page.selectedKey, "caption", text)
+                    EnterKey.onClicked: accentsShiftedField.forceActiveFocus()
+                }
+
+                TextField {
+                    id: symField
+                    width: parent.width/3
+                    label: qsTr("Symbols")
+                    onTextChanged: page.setValue(page.selectedKey, "symView", text)
+                    EnterKey.onClicked: sym2Field.forceActiveFocus()
+                }
+            }
+
+
+            SectionHeader {
+                text: qsTr("Long Press")
+            }
+
+            Row {
+                width: parent.width
+                spacing: Theme.paddingMedium
+
+                TextField {
+                    id: accentsShiftedField
+                    width: parent.width/3
+                    label: qsTr("Uppercase")
+                    onTextChanged: page.setValue(page.selectedKey,
+                                                 "accentsShifted", text)
+                    EnterKey.onClicked: accentsField.forceActiveFocus()
+                }
+
+                TextField {
+                    id: accentsField
+                    width: parent.width/3
+                    label: qsTr("Lowercase")
+                    onTextChanged: page.setValue(page.selectedKey, "accents", text)
+                    EnterKey.onClicked: symField.forceActiveFocus()
+                }
+
+                TextField {
+                    id: sym2Field
+                    width: parent.width/3
+                    label: qsTr("Symbols")
+                    onTextChanged: page.setValue(page.selectedKey, "symView2", text)
+                    EnterKey.onClicked: focus = false
+                }
+            }
+
+
+            /*
+             * Layout settings
+             */
+            SectionHeader {
+                text: qsTr("Layout")
             }
 
             Slider {
@@ -369,85 +462,6 @@ Page {
                         keyboardChanged = true
                     }
                 }
-            }
-
-            SectionHeader {
-                id: keyboardHeader
-                text: qsTr("Keyboard")
-            }
-
-            UiKeyboard {}
-
-            SectionHeader {
-                text: qsTr("Key: " + selectedKey)
-            }
-
-            TextSwitch {
-                id: activeSwitch
-                width: parent.width
-                text: qsTr("Enable key")
-                description: qsTr("Disabled keys are removed from the keyboard.")
-                onCheckedChanged: {
-                    if (!page.editorUpdating) {
-                        setValue(selectedKey, "active", checked)
-                    }
-                }
-            }
-
-            TextField {
-                id: shiftedField
-                width: parent.width
-                label: qsTr("Shift / Uppercase")
-                placeholderText: qsTr("A")
-                onTextChanged: page.setValue(page.selectedKey,
-                                             "captionShifted", text)
-                EnterKey.onClicked: captionField.forceActiveFocus()
-            }
-
-            TextField {
-                id: captionField
-                width: parent.width
-                label: qsTr("Normal")
-                placeholderText: qsTr("a")
-                onTextChanged: page.setValue(page.selectedKey, "caption", text)
-                EnterKey.onClicked: accentsShiftedField.forceActiveFocus()
-            }
-
-            TextField {
-                id: accentsShiftedField
-                width: parent.width
-                label: qsTr("Accents – Uppercase")
-                placeholderText: qsTr("AÄÀÂÁÃÅ")
-                onTextChanged: page.setValue(page.selectedKey,
-                                             "accentsShifted", text)
-                EnterKey.onClicked: accentsField.forceActiveFocus()
-            }
-
-            TextField {
-                id: accentsField
-                width: parent.width
-                label: qsTr("Accents – Lowercase")
-                placeholderText: qsTr("aäàâáãå")
-                onTextChanged: page.setValue(page.selectedKey, "accents", text)
-                EnterKey.onClicked: symField.forceActiveFocus()
-            }
-
-            TextField {
-                id: symField
-                width: parent.width
-                label: qsTr("Numbers & Symbols")
-                placeholderText: qsTr("1, @, *, +")
-                onTextChanged: page.setValue(page.selectedKey, "symView", text)
-                EnterKey.onClicked: sym2Field.forceActiveFocus()
-            }
-
-            TextField {
-                id: sym2Field
-                width: parent.width
-                label: qsTr("More Symbols")
-                placeholderText: qsTr("€, £, «, »")
-                onTextChanged: page.setValue(page.selectedKey, "symView2", text)
-                EnterKey.onClicked: focus = false
             }
 
 
@@ -505,7 +519,6 @@ Page {
                         right: saveButton.left
                     }
                     label: qsTr("Config name")
-                    placeholderText: qsTr("German")
                     EnterKey.iconSource: "image://theme/icon-m-enter-accept"
                     EnterKey.enabled: text.trim().length > 0
                     EnterKey.onClicked: {
@@ -520,7 +533,7 @@ Page {
                 IconButton {
                     id: saveButton
                     anchors.right: parent.right
-                    y: Theme.paddingSmall
+                    y: -Theme.paddingMedium
                     icon.source: "image://theme/icon-m-enter-accept"
                     enabled: configNameField.text.trim().length > 0
 

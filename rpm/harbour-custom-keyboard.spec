@@ -2,9 +2,9 @@ Name:       harbour-custom-keyboard
 
 Summary:    Custom Keyboard
 Version:    26.08
-Release:    1
+Release:    2
 License:    LICENSE
-URL:        http://example.org/
+URL:        https://www.stoefelz.com/
 Source0:    %{name}-%{version}.tar.bz2
 Requires:   sailfishsilica-qt5 >= 0.10.9
 BuildRequires:  pkgconfig(sailfishapp) >= 1.0.2

@@ -48,59 +48,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>A</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>a</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>AÄÀÂÁÃÅ</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>aäàâáãå</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>1, @, *, +</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>€, £, «, »</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>German</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Keyboard height</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Shift / Uppercase</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Normal</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Accents – Uppercase</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Accents – Lowercase</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Numbers &amp; Symbols</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>More Symbols</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -117,6 +65,26 @@
     </message>
     <message>
         <source>Bottom offset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Normal Press</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Uppercase</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lowercase</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Symbols</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Long Press</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
