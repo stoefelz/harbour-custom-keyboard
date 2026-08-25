@@ -2,7 +2,7 @@ Name:       harbour-custom-keyboard
 
 Summary:    Custom Keyboard
 Version:    26.08
-Release:    2
+Release:    3
 License:    LICENSE
 URL:        https://www.stoefelz.com/
 Source0:    %{name}-%{version}.tar.bz2
@@ -36,10 +36,13 @@ desktop-file-install --delete-original         --dir %{buildroot}%{_datadir}/app
 
 %files
 %defattr(-,root,root,-)
+%{_datadir}/%{name}/translations
 %{_bindir}/%{name}
 %{_datadir}/%{name}
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 /usr/share/maliit/plugins/com/jolla/layouts/custom-keyboard.qml
+/usr/share/maliit/plugins/com/jolla/layouts/CursorSpacebarKey.qml
+/usr/share/maliit/plugins/com/jolla/layouts/FastBackspaceKey.qml
 /usr/share/maliit/plugins/com/jolla/layouts/custom-keyboard.conf

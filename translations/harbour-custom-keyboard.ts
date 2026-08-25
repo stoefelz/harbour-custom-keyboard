@@ -87,5 +87,21 @@
         <source>Long Press</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Swipe space</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hold and swipe the spacebar to move the cursor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hold backspace</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hold backspace to delete words faster.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 </TS>

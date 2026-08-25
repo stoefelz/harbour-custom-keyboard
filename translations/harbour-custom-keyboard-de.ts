@@ -69,7 +69,7 @@
     </message>
     <message>
         <source>Normal Press</source>
-        <translation>Normales Drücken<translation>
+        <translation>Normales Drücken</translation>
     </message>
     <message>
         <source>Uppercase</source>
@@ -86,6 +86,22 @@
     <message>
         <source>Long Press</source>
         <translation>Langes Drücken</translation>
+    </message>
+    <message>
+        <source>Swipe space</source>
+        <translation>Cursor Steuerung</translation>
+    </message>
+    <message>
+        <source>Hold and swipe the spacebar to move the cursor.</source>
+        <translation>Leertaste halten und wischen, um den Cursor zu bewegen</translation>
+    </message>
+    <message>
+        <source>Hold backspace</source>
+        <translation>Schnelles Löschen</translation>
+    </message>
+    <message>
+        <source>Hold backspace to delete words faster.</source>
+        <translation>Löschtaste gedrückt halten, um Wörter schneller zu löschen.</translation>
     </message>
 </context>
 </TS>

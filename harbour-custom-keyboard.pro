@@ -18,6 +18,8 @@ SOURCES += src/harbour-custom-keyboard.cpp
 
 DISTFILES += qml/harbour-custom-keyboard.qml \
     qml/cover/CoverPage.qml \
+    qml/keyboard/CursorSpacebarKey.qml \
+    qml/keyboard/FastBackspaceKey.qml \
     qml/pages/DefaultValues.qml \
     qml/pages/Main.qml \
     qml/pages/UiKeyboard.qml \
@@ -31,6 +33,8 @@ DISTFILES += qml/harbour-custom-keyboard.qml \
 
 keyboard.files = \
     qml/keyboard/custom-keyboard.qml \
+    qml/keyboard/CursorSpacebarKey.qml \
+    qml/keyboard/FastBackspaceKey.qml \
     qml/keyboard/custom-keyboard.conf
 
 keyboard.path = /usr/share/maliit/plugins/com/jolla/layouts

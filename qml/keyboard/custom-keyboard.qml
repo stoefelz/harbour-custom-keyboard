@@ -26,6 +26,8 @@ KeyboardLayout {
         property bool extraRowEnabled: false
         property real heightScale: 1.0
         property real bottomOffset: 0
+        property bool swipeSpaceEnabled: false
+        property bool pressBackSpaceEnabled: false
     }
 
     ConfigurationGroup {
@@ -613,8 +615,34 @@ KeyboardLayout {
                                                   "accentsShifted", "")
         }
 
-        BackspaceKey {
-            implicitWidth: customLayout.fourthRowActiveCount > 7 ? shiftKeyWidthNarrow : shiftKeyWidth
+        Loader {
+            id: backspaceLoader
+
+            property real keyWidth: customLayout.fourthRowActiveCount > 7
+                                    ? shiftKeyWidthNarrow
+                                    : shiftKeyWidth
+
+            width: keyWidth
+
+            sourceComponent: layoutSettings.pressBackSpaceEnabled
+                             ? customBackspaceComponent
+                             : normalBackspaceComponent
+        }
+
+        Component {
+            id: normalBackspaceComponent
+
+            BackspaceKey {
+                implicitWidth: backspaceLoader.keyWidth
+            }
+        }
+
+        Component {
+            id: customBackspaceComponent
+
+            FastBackspaceKey {
+                implicitWidth: backspaceLoader.keyWidth
+            }
         }
     }
 
@@ -675,11 +703,76 @@ KeyboardLayout {
             implicitWidth: punctuationKeyWidth
         }
 
-        SpacebarKey {}
+        Loader {
+            id: spaceLoader
 
-        SpacebarKey {
-            languageLabel: ""
+            property bool expandingKey: true
+
+            sourceComponent: layoutSettings.swipeSpaceEnabled
+                             ? cursorSpaceComponent
+                             : normalSpaceComponent
+
+            onLoaded: {
+                if (item) {
+                    item.width = Qt.binding(function() {
+                        return spaceLoader.width
+                    })
+
+                    item.height = Qt.binding(function() {
+                        return spaceLoader.height
+                    })
+                }
+            }
+        }
+
+        Component {
+            id: normalSpaceComponent
+
+            SpacebarKey {}
+        }
+
+        Component {
+            id: cursorSpaceComponent
+
+            CursorSpacebarKey {}
+        }
+
+        Loader {
+            id: splitSpaceLoader
+
             active: splitActive
+            property bool expandingKey: true
+
+            sourceComponent: layoutSettings.swipeSpaceEnabled
+                             ? cursorSplitSpaceComponent
+                             : normalSplitSpaceComponent
+
+            onLoaded: {
+                if (item) {
+                    item.width = Qt.binding(function() {
+                        return splitSpaceLoader.width
+                    })
+
+                    item.height = Qt.binding(function() {
+                        return splitSpaceLoader.height
+                    })
+                }
+            }
+        }
+        Component {
+            id: normalSplitSpaceComponent
+
+            SpacebarKey {
+                languageLabel: ""
+            }
+        }
+
+        Component {
+            id: cursorSplitSpaceComponent
+
+            CursorSpacebarKey {
+                languageLabel: ""
+            }
         }
 
         PeriodKey {

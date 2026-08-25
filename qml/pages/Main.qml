@@ -27,6 +27,8 @@ Page {
         property bool extraRowEnabled: false
         property real heightScale: 1.0
         property real bottomOffset: 0
+        property bool swipeSpaceEnabled: false
+        property bool pressBackSpaceEnabled: false
     }
 
     ConfigurationGroup {
@@ -147,6 +149,10 @@ Page {
         languageConfig.languageCode = "EN"
         layoutSettings.extraRowEnabled = false
         additionalRow.checked =false
+        layoutSettings.swipeSpaceEnabled = false
+        swipeSpace.checked = false
+        layoutSettings.pressBackSpaceEnabled = false
+        holdBack.checked = false
         layoutSettings.heightScale = 1.0
         layoutSettings.bottomOffset = 0.0
         bottomOffsetSlider.value = 0.0
@@ -198,6 +204,8 @@ Page {
             "layoutJson": JSON.stringify(layoutData),
             "languageCode": languageConfig.languageCode,
             "extraRowEnabled": layoutSettings.extraRowEnabled,
+            "swipeSpaceEnabled": layoutSettings.swipeSpaceEnabled,
+            "pressBackSpaceEnabled": layoutSettings.pressBackSpaceEnabled,
             "heightScale": layoutSettings.heightScale,
             "heightScale": layoutSettings.heightScale,
             "bottomOffset": layoutSettings.bottomOffset
@@ -228,6 +236,15 @@ Page {
         languageConfig.languageCode = config.languageCode || "EN"
         layoutSettings.extraRowEnabled = config.extraRowEnabled === true
         additionalRow.checked = config.extraRowEnabled === true
+        layoutSettings.swipeSpaceEnabled =
+                config.swipeSpaceEnabled !== undefined
+                ? config.swipeSpaceEnabled
+                : true
+
+        layoutSettings.pressBackSpaceEnabled =
+                config.pressBackSpaceEnabled !== undefined
+                ? config.pressBackSpaceEnabled
+                : true
         layoutSettings.heightScale = config.heightScale !== undefined ? config.heightScale : 1.0
         heightSlider.value = layoutSettings.heightScale
         layoutSettings.bottomOffset = config.bottomOffset !== undefined ? config.bottomOffset : 0.0
@@ -325,6 +342,40 @@ Page {
                         return
                     if (layoutSettings.extraRowEnabled !== checked) {
                         layoutSettings.extraRowEnabled = checked
+                        keyboardChanged = true
+                    }
+                }
+            }
+
+            TextSwitch {
+                id: swipeSpace
+                text: qsTr("Swipe space")
+                description: qsTr("Hold and swipe the spacebar to move the cursor.")
+                checked: layoutSettings.swipeSpaceEnabled
+
+                onCheckedChanged: {
+                    if (layoutSettingsUpdating)
+                        return
+
+                    if (layoutSettings.swipeSpaceEnabled !== checked) {
+                        layoutSettings.swipeSpaceEnabled = checked
+                        keyboardChanged = true
+                    }
+                }
+            }
+
+            TextSwitch {
+                id: holdBack
+                text: qsTr("Hold backspace")
+                description: qsTr("Hold backspace to delete words faster.")
+                checked: layoutSettings.pressBackSpaceEnabled
+
+                onCheckedChanged: {
+                    if (layoutSettingsUpdating)
+                        return
+
+                    if (layoutSettings.pressBackSpaceEnabled !== checked) {
+                        layoutSettings.pressBackSpaceEnabled = checked
                         keyboardChanged = true
                     }
                 }
