@@ -21,7 +21,7 @@ JollaKeyboard.BackspaceKey {
         onPressed: {
             backspaceKey.repeatActive = false
             backspaceKey.pressed = true
-
+            buttonPressEffect.play()
             repeatTimer.interval = backspaceKey.repeatDelay
             holdTimer.restart()
         }

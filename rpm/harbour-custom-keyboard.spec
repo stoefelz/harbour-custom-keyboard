@@ -2,7 +2,7 @@ Name:       harbour-custom-keyboard
 
 Summary:    Custom Keyboard
 Version:    26.08
-Release:    3
+Release:    4
 License:    LICENSE
 URL:        https://www.stoefelz.com/
 Source0:    %{name}-%{version}.tar.bz2

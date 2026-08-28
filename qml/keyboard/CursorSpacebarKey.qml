@@ -22,7 +22,7 @@ JollaKeyboard.SpacebarKey {
             spaceKey.lastSwipeX = mouse.x
             spaceKey.longPressActive = false
             spaceKey.pressed = true
-
+            buttonPressEffect.play()
             keyboard.inputHandler._handleKeyPress(spaceKey)
             holdTimer.restart()
         }
