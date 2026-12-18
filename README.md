@@ -9,4 +9,4 @@ Known limitation: Emojis cannot be used as long-press characters due to how the 
 
 This app was made with help of AI
 
-Get it for Sailfish OS on  <a href="https://openrepos.net/content/stoefelz/custom-keyboard">Openrepos</a>
+Get it for Sailfish OS on  <a href="https://harpoon-store.manisak.com/app/184">Harpoon Store</a>
